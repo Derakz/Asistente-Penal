@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LexAI Perú - Suite Legal</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <section id="library" class="tab-content active">
+            <header>
+                <h1>LexAI Perú</h1>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="art-search" placeholder="Buscar artículo, título o palabra..." onkeyup="filtrarBiblioteca()">
+                </div>
+            </header>
+
+            <div class="law-selector">
+                <button id="btn-penal" onclick="cargarLibro('penal')" class="btn-law">C. Penal</button>
+                <button id="btn-ncpp" onclick="cargarLibro('ncpp')" class="btn-law">N.C.P.P.</button>
+                <button id="btn-30096" class="btn-law" onclick="cargarLibro('ley30096')">Ley 30096</button>
+            </div>
+
+            <div id="law-viewer" class="law-content">
+                <div class="loading">Iniciando base de datos...</div>
+            </div>
+        </section>
+
+        <section id="ai-chat" class="tab-content">
+            <header>
+                <h1>Asistente IA Jurídico</h1>
+                <small id="status-ia" style="display:block; font-size: 10px; opacity: 0.8;">Consultando libro activo</small>
+            </header>
+            
+            <div id="chat-window" class="chat-container">
+                <div class="msg system">
+                    Bienvenido. Soy tu asistente experto en derecho peruano. 
+                    Estoy listo para analizar el libro que tengas seleccionado en la pestaña Biblioteca.
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="user-query" placeholder="Escribe tu consulta legal aquí...">
+                <button onclick="askAI()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <button onclick="localStorage.removeItem('gemini_key'); location.reload();" 
+                    style="position: fixed; top: 10px; right: 10px; background: none; border: none; color: white; font-size: 12px; cursor: pointer; opacity: 0.5;">
+                <i class="fas fa-key"></i>
+            </button>
+        </section>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showTab('library', this)">
+                <i class="fas fa-book"></i>
+                <span>Biblioteca</span>
+            </div>
+            <div class="nav-item" onclick="showTab('ai-chat', this)">
+                <i class="fas fa-gavel"></i>
+                <span>Asistente IA</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
